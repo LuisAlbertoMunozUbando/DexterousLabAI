@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f9f6">
+<meta name="description" content="Dexterous Lab AI — turn human tasks into robotic capabilities, simulations, controls and manufacturable systems.">
+<meta property="og:title" content="Dexterous Lab AI — From Task to Touch">
+<meta property="og:description" content="The Physical AI compiler for dexterous manipulation. Understand. Evaluate. Design. Simulate. Control. Manufacture.">
+<meta property="og:type" content="website">
+<title>Dexterous Lab AI — The Physical AI Compiler</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23191e1d'/%3E%3Ccircle cx='38' cy='23' r='7' fill='%23b9dca2'/%3E%3Cpath d='M15 45l10-17 6 5 7-10M15 45l17 4 12-15' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f8f9f6;--surface:#fff;--ink:#1d2522;--muted:#626e67;--line:#dce3dc;--green:#477653;--mint:#e8f1e4;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:var(--green)}.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.skip{position:absolute;left:-10000px;top:0;background:#fff;padding:12px;z-index:90}.skip:focus{left:10px}
+.site-header{position:sticky;top:0;z-index:20;background:#f8f9f6ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:74px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:17px;letter-spacing:-.5px}.brand-mark{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:var(--ink)}.brand-mark svg{width:24px}.brand span span{font-weight:430;color:var(--muted)}nav{display:flex;gap:25px;align-items:center}nav a{font-size:13px;color:#53625a;font-weight:600}nav .contact-nav{color:var(--green);padding:8px 14px;border:1px solid #abc5ae;border-radius:6px}.menu-btn{display:none;background:none;border:1px solid var(--line);padding:6px 12px;border-radius:6px;color:var(--ink);font:inherit}
+.hero{border-bottom:1px solid var(--line)}.hero-inner{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:48px;min-height:620px;padding:78px 0 82px}.eyebrow{margin:0 0 20px;font-size:12px;letter-spacing:2.3px;font-weight:750;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(47px,5.7vw,82px);line-height:1.06;letter-spacing:-4.2px;font-weight:640;margin:0 0 26px}h1 em{font-weight:440;font-style:normal;color:var(--green)}.hero-lead{font-size:19px;line-height:1.65;color:#59665e;max-width:510px;margin:0 0 29px}.actions{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-block;padding:11px 19px;border:1px solid var(--ink);border-radius:5px;font-weight:650;font-size:13px;background:var(--ink);color:#fff;transition:transform .15s,background .15s}.button:hover{transform:translateY(-1px);background:#345445;color:#fff}.button.secondary{background:transparent;color:var(--ink);border-color:#b9c6bb}.button.secondary:hover{background:#eaf0e8;color:var(--ink)}.hero-note{font-size:12px;color:#7b877e;margin-top:24px}
+.hand-art{position:relative;max-width:560px;width:100%;margin:auto}.hand-art svg{display:block;width:100%;height:auto}.art-label{position:absolute;bottom:5%;left:5%;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);font-weight:680}.art-label.right{left:auto;right:4%;color:#8b9790}
+.section{padding:86px 0;border-bottom:1px solid var(--line)}.section-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}.section-title{margin:0 0 18px;font-size:clamp(30px,3.4vw,47px);line-height:1.18;letter-spacing:-1.8px;font-weight:620}.section-intro{font-size:17px;line-height:1.73;color:#59665e;margin:0;max-width:760px}.overline{font-size:11px;text-transform:uppercase;letter-spacing:2.2px;color:var(--green);font-weight:780;margin:0 0 15px}.lead-block{font-size:clamp(23px,2.6vw,32px);line-height:1.55;letter-spacing:-.7px;margin:0;font-weight:450}.subcopy{font-size:15px;color:var(--muted);margin-top:25px;line-height:1.75}
+.pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;margin-top:40px}.pipeline-item{border-top:2px solid #91b49a;padding:19px 7px 0 0}.pipeline-item .number{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--green)}.pipeline-item h3{font-size:16px;margin:14px 0 7px;line-height:1.25;font-weight:700}.pipeline-item p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.slab{background:#f0f4ee}.capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:38px;border-top:1px solid #cad8cb;border-left:1px solid #cad8cb}.capability{padding:30px;border-right:1px solid #cad8cb;border-bottom:1px solid #cad8cb}.capability svg{width:34px;height:34px;color:var(--green)}.capability h3{font-size:16px;margin:20px 0 8px}.capability p{color:var(--muted);font-size:14px;margin:0}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#497f5c;border:1px solid #b8cfbb;border-radius:4px;padding:4px 7px;margin-left:7px;vertical-align:middle}
+.quote{font-size:clamp(24px,3vw,38px);letter-spacing:-1px;line-height:1.42;max-width:950px;margin:0 0 22px;font-weight:480}.quote b{color:var(--green);font-weight:620}.supplier-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:34px}.supplier-grid div{border-bottom:1px solid var(--line);padding:18px 16px 18px 0;font-size:14px;color:#4a5a50}.supplier-grid div:before{content:"↗";margin-right:12px;color:var(--green)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:34px}.service{display:block;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:19px;min-height:116px;transition:border-color .18s,transform .18s}.service:hover{border-color:#88b390;transform:translateY(-2px)}.service .top{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;align-items:start}.service .top b{font-weight:400;color:var(--green)}.service p{font-size:13px;color:var(--muted);margin:11px 0 0;line-height:1.5}.disclaimer{font-size:12px;color:#76867b;max-width:890px;line-height:1.65;margin:20px 0 0}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px}.about-layout p{color:#526057}.about-layout strong{color:var(--ink)}.fine{font-size:12px;color:var(--muted)}.callout{background:var(--ink);color:#fff;padding:50px 54px;border-radius:6px}.callout .overline{color:#a9d7ac}.callout h2{font-size:clamp(29px,3.5vw,46px);line-height:1.2;font-weight:510;letter-spacing:-1.5px;margin:6px 0 18px}.callout p{color:#c9d8ce;font-size:15px;max-width:750px}.callout .button{background:#e9f5e8;color:#203427;border-color:#e9f5e8}.callout .button:hover{background:#fff;color:#203427}
+footer{padding:35px 0 45px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#77837b;font-size:12px}
+@media(max-width:980px){.hero-inner{grid-template-columns:1fr 1fr;gap:18px}.pipeline{grid-template-columns:repeat(3,1fr);row-gap:26px}.section-grid{gap:35px}h1{letter-spacing:-2.7px}}
+@media(max-width:710px){.container{width:min(var(--max),calc(100% - 32px))}.nav{min-height:65px}nav{display:none;position:absolute;top:65px;left:0;right:0;flex-direction:column;align-items:stretch;padding:20px;background:#f8f9f6;border-bottom:1px solid var(--line);gap:16px}nav.open{display:flex}.menu-btn{display:block}.hero-inner{grid-template-columns:1fr;padding:65px 0 40px;min-height:0}.hand-art{max-width:490px}.hero-lead{font-size:17px}.section{padding:62px 0}.section-grid,.about-layout{grid-template-columns:1fr;gap:20px}.capabilities,.services,.supplier-grid{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}.callout{padding:34px 25px}h1{font-size:clamp(46px,12vw,65px)}}
+@media(max-width:450px){.capabilities,.services,.supplier-grid{grid-template-columns:1fr}.pipeline{gap:18px}.capability{padding:23px}.art-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="Dexterous Lab AI home"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="23" cy="9" r="4" fill="#add6a8"/><path d="M5 24l8-13 6 5 4-7M5 24l11 2 8-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dexterous <span>Lab AI</span></span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav id="mainnav" aria-label="Main navigation">
+      <a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#ecosystem">Ecosystem</a><a href="#technology">Technology</a><a href="#founder">Founder</a><a class="contact-nav" href="mailto:contact@albertomunoz.ai?subject=Dexterous%20Lab%20AI%20collaboration">Get in touch ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-heading"><div class="container hero-inner">
+  <div>
+    <p class="eyebrow">Dexterous manipulation · Physical AI</p>
+    <h1 id="hero-heading">From task<br>to <em>touch.</em></h1>
+    <p class="hero-lead">Describe a manual task. Discover whether a robotic hand, gripper, arm or humanoid can perform it—and what it takes to turn that capability into a real product.</p>
+    <div class="actions"><a class="button" href="#approach">Explore the concept ↗</a><a class="button secondary" href="#technology">Our technology portfolio</a></div>
+    <p class="hero-note">Independent Physical AI venture · Research and early-stage development</p>
+  </div>
+  <div class="hand-art">
+    <svg viewBox="0 0 590 550" role="img" aria-labelledby="art-title art-desc">
+      <title id="art-title">Dexterous robotic hand grasping a sphere</title>
+      <desc id="art-desc">Minimal line drawing of a five-finger articulated robotic hand manipulating a green sphere with precision contacts and visible joints.</desc>
+      <defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6eccc"/><stop offset="1" stop-color="#a6caab"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="19" flood-color="#66876d" flood-opacity=".15"/></filter></defs>
+      <circle cx="330" cy="224" r="142" fill="none" stroke="#d9e4d9" stroke-width="1"/><circle cx="330" cy="224" r="200" fill="none" stroke="#e8eee6" stroke-width="1" stroke-dasharray="3 7"/>
+      <path d="M92 370H485M294 35V511" stroke="#e4eae3" stroke-width="1" stroke-dasharray="3 7"/>
+      <circle cx="338" cy="211" r="64" fill="url(#orb)" filter="url(#shadow)" stroke="#799984" stroke-width="1.6"/>
+      <path d="M308 159C355 155 390 188 385 231" fill="none" stroke="#f3faf0" stroke-width="4" opacity=".75"/>
+      <g fill="none" stroke="#303c37" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+        <!-- pinky: four articulated segments -->
+        <path d="M233 392L202 351L182 309L181 266L197 244"/>
+        <!-- ring -->
+        <path d="M260 379L246 324L226 260L226 207L236 178"/>
+        <!-- middle -->
+        <path d="M292 368L291 307L287 242L286 185L303 142"/>
+        <!-- index -->
+        <path d="M320 363L338 323L381 292L399 258L389 241"/>
+        <!-- thumb -->
+        <path d="M252 410L303 397L367 368L415 333L425 297"/>
+      </g>
+      <g fill="none" stroke="#a2b8a7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M233 392L202 351L182 309L181 266L197 244"/>
+        <path d="M260 379L246 324L226 260L226 207L236 178"/>
+        <path d="M292 368L291 307L287 242L286 185L303 142"/>
+        <path d="M320 363L338 323L381 292L399 258L389 241"/>
+        <path d="M252 410L303 397L367 368L415 333L425 297"/>
+      </g>
+      <!-- palm -->
+      <path d="M233 391Q251 366 286 369L324 362Q365 382 350 439L324 492Q278 517 240 485L216 433Q212 409 233 391Z" fill="#f8f9f6" stroke="#303c37" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M243 420Q270 407 310 413M253 445Q281 432 321 440M265 467Q289 455 322 458" fill="none" stroke="#b1c0b4" stroke-width="2"/>
+      <!-- joint markers -->
+      <g fill="#f8f9f6" stroke="#42534a" stroke-width="3">
+        <circle cx="202" cy="351" r="7"/><circle cx="182" cy="309" r="7"/><circle cx="181" cy="266" r="7"/>
+        <circle cx="246" cy="324" r="7"/><circle cx="226" cy="260" r="7"/><circle cx="226" cy="207" r="7"/>
+        <circle cx="291" cy="307" r="7"/><circle cx="287" cy="242" r="7"/><circle cx="286" cy="185" r="7"/>
+        <circle cx="338" cy="323" r="7"/><circle cx="381" cy="292" r="7"/><circle cx="399" cy="258" r="7"/>
+        <circle cx="303" cy="397" r="7"/><circle cx="367" cy="368" r="7"/><circle cx="415" cy="333" r="7"/>
+      </g>
+      <!-- tactile fingertips -->
+      <g fill="#477653" stroke="#f8f9f6" stroke-width="4"><circle cx="197" cy="244" r="7"/><circle cx="236" cy="178" r="7"/><circle cx="303" cy="142" r="7"/><circle cx="389" cy="241" r="7"/><circle cx="425" cy="297" r="7"/></g>
+      <g fill="none" stroke="#73927b" stroke-width="1.5" stroke-dasharray="4 5"><path d="M389 241L399 230L406 221"/><path d="M425 297L415 277L396 257"/></g>
+      <g font-family="ui-monospace,monospace" font-size="10" fill="#6b8272" letter-spacing="1.2">
+        <text x="391" y="138">CONTACT</text><path d="M402 144L383 163L382 188" stroke="#9caf9e" fill="none"/>
+        <text x="45" y="433">JOINT SPACE</text><path d="M152 430L193 414L233 393" stroke="#9caf9e" fill="none"/>
+      </g>
+    </svg>
+    <span class="art-label">Geometry / Contact / Force</span><span class="art-label right">01 — Manipulation</span>
+  </div>
+</div></section>
+<section class="section" id="approach"><div class="container">
+  <div class="section-grid"><div><p class="overline">01 / The idea</p><h2 class="section-title">A task-first approach to robotics.</h2></div>
+    <div><p class="lead-block">Before asking a robot to learn a task, ask whether its <strong>physical embodiment</strong> can perform it at all.</p><p class="subcopy">Dexterous Lab AI envisions a hardware-agnostic system that turns images, video and natural-language task descriptions into evidence-based robotic capability assessments. It will explore both existing hardware and new designs when a task demands a different hand, gripper, arm or mobile platform.</p></div></div>
+  <div class="pipeline">
+    <div class="pipeline-item"><span class="number">01</span><h3>Understand</h3><p>Interpret task geometry, objects, context and contacts.</p></div>
+    <div class="pipeline-item"><span class="number">02</span><h3>Evaluate</h3><p>Assess reach, dexterity, forces, torque and sensing.</p></div>
+    <div class="pipeline-item"><span class="number">03</span><h3>Design</h3><p>Recommend hardware or generate alternative concepts.</p></div>
+    <div class="pipeline-item"><span class="number">04</span><h3>Simulate</h3><p>Build physics-based scenarios and digital twins.</p></div>
+    <div class="pipeline-item"><span class="number">05</span><h3>Control</h3><p>Plan visual, force and hybrid manipulation strategies.</p></div>
+    <div class="pipeline-item"><span class="number">06</span><h3>Manufacture</h3><p>Connect validated concepts to qualified suppliers.</p></div>
+  </div>
+</div></section>
+<section class="section slab" id="capabilities"><div class="container">
+  <p class="overline">02 / Physical intelligence</p><h2 class="section-title">Dexterity is more than motion.</h2><p class="section-intro">We aim to reason about what makes manipulation physically possible—from fingertip contact to whole-body constraints.</p>
+  <div class="capabilities">
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 25l8-12 8 6 8-14M12 13l1 9 7-3"/><circle cx="12" cy="13" r="3"/><circle cx="20" cy="19" r="3"/></svg><h3>Hands & grippers</h3><p>Dexterity, finger kinematics, grasp configurations and contact constraints.</p></div>
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 27h26M6 26l5-13 8 3 6-10"/><circle cx="11" cy="13" r="3"/><circle cx="19" cy="16" r="3"/><circle cx="25" cy="6" r="3"/></svg><h3>Arms & humanoids</h3><p>Reachability, payload, joint limits, stability and coordinated motion.</p></div>
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="8"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M11 16l4 4 7-8"/></svg><h3>Feasibility evidence</h3><p>Separate verified feasibility, conditional feasibility and unresolved uncertainty.</p></div>
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 26V7l11-5 11 5v19l-11 5zM5 7l11 5 11-5M16 12v19"/></svg><h3>Simulation</h3><p>Physics-based validation of contact, dynamics and task execution.</p></div>
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16h24M16 4v24M7 7l18 18M25 7L7 25"/><circle cx="16" cy="16" r="6"/></svg><h3>Visual & force control</h3><p>Visual servoing, impedance, force feedback and tactile interaction.</p></div>
+    <div class="capability"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9l12-6 12 6v14l-12 6-12-6zM4 9l12 7 12-7M16 16v13"/></svg><h3>Generative embodiment</h3><p>Explore task-specific hardware and component combinations.</p></div>
+  </div>
+  <p class="disclaimer">These are the product's planned capabilities and research directions. This site does not represent an operational, end-to-end robotic design or control system.</p>
+</div></section>
+<section class="section" id="ecosystem"><div class="container">
+  <p class="overline">03 / From engineering to industry</p>
+  <div class="section-grid"><h2 class="section-title">Designed for the real world. Built with a global supply network.</h2>
+    <div><p class="quote">A robotic solution is only valuable if it can be <b>built, integrated and brought to market.</b></p><p class="section-intro">Our proposed second layer is a community of qualified component suppliers and manufacturing companies, starting in China and across Asia, then expanding internationally. Technical matching will eventually consider specifications, cost, lead times, availability and applicable trade rules.</p></div></div>
+  <div class="supplier-grid"><div>Robotic hands & end effectors</div><div>Motors, actuators & transmissions</div><div>Force & tactile sensing</div><div>Embedded AI & control electronics</div><div>Precision manufacturing & assembly</div><div>International distribution & integration</div></div>
+  <p class="disclaimer">The supplier community is a strategic objective, not an existing marketplace. International sourcing would be subject to export controls, sanctions, tariffs, origin rules and other applicable regulations. The goal is resilient, compliant supply chains—not circumvention of trade restrictions.</p>
+</div></section>
+<section class="section" id="technology"><div class="container">
+  <p class="overline">04 / Existing technology portfolio</p><h2 class="section-title">Research tools. Working foundations.</h2>
+  <p class="section-intro">Explore independent applications already developed by the founder. They demonstrate experience in multimodal AI, knowledge extraction, technical investigation and software services. They are not presented as integrated Dexterous Lab AI features.</p>
+  <div class="services">
+    <a class="service" href="https://youtube2knowledge.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">YouTube2Knowledge <b>↗</b></div><p>Video-to-knowledge extraction and structured content.</p></a>
+    <a class="service" href="https://visionfromyoutube.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">VisionFromYouTube <b>↗</b></div><p>Visual information and scene extraction from videos.</p></a>
+    <a class="service" href="https://knowledge.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">Knowledge <b>↗</b></div><p>Knowledge retrieval and document intelligence.</p></a>
+    <a class="service" href="https://stl.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">STL <b>↗</b></div><p>Scientific and technological landscape exploration.</p></a>
+    <a class="service" href="https://innovaction.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">Innovaction <b>↗</b></div><p>Innovation workflows and idea development.</p></a>
+    <a class="service" href="https://foundry.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">Foundry <b>↗</b></div><p>Product concepts, projects and venture exploration.</p></a>
+    <a class="service" href="https://radio.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">Radio <b>↗</b></div><p>Media and AI-enabled communication experiments.</p></a>
+    <a class="service" href="https://maya.albertomunoz.ai" target="_blank" rel="noopener noreferrer"><div class="top">Maya <b>↗</b></div><p>AI application and interaction experiments.</p></a>
+    <a class="service" href="https://critic-ai.albertomunoz.ai/" target="_blank" rel="noopener noreferrer"><div class="top">CRITIC-AI <b>↗</b></div><p>AI-assisted critical review and evaluation.</p></a>
+  </div>
+  <p class="disclaimer">Links open external, separately operated applications. Their availability and functionality may vary. No service uptime or product integration is implied.</p>
+</div></section>
+<section class="section slab" id="roadmap"><div class="container">
+  <p class="overline">05 / Development roadmap</p><h2 class="section-title">A focused route to proof.</h2>
+  <div class="pipeline">
+    <div class="pipeline-item"><span class="number">I</span><h3>Task input</h3><p>Image and instruction interpretation.</p></div>
+    <div class="pipeline-item"><span class="number">II</span><h3>Hardware library</h3><p>Gripper and robotic hand capability models.</p></div>
+    <div class="pipeline-item"><span class="number">III</span><h3>Feasibility</h3><p>Contact, kinematic and force assessment.</p></div>
+    <div class="pipeline-item"><span class="number">IV</span><h3>Digital twin</h3><p>Task-specific physics simulation.</p></div>
+    <div class="pipeline-item"><span class="number">V</span><h3>Control</h3><p>Supervised visual and force control.</p></div>
+    <div class="pipeline-item"><span class="number">VI</span><h3>Manufacturing</h3><p>Supplier matching and industrial pilots.</p></div>
+  </div>
+  <p class="disclaimer">Illustrative milestones, not completed deliverables or committed release dates. A first pilot can start with a bounded dexterous manipulation task and a small catalog of known hands and grippers.</p>
+</div></section>
+<section class="section" id="founder"><div class="container about-layout">
+  <div><p class="overline">06 / Founder</p><h2 class="section-title">Built by a robotics researcher and entrepreneur.</h2><a href="https://cv.albertomunoz.ai" target="_blank" rel="noopener noreferrer" class="button secondary">Founder CV ↗</a></div>
+  <div><p><strong>Dr. Luis Alberto Muñoz Ubando</strong><br>Founder · Dexterous Lab AI</p><p>Professor at Tecnológico de Monterrey, with a PhD in computer vision and robotics from INRIA and postdoctoral experience at the University of Oxford. Serial technology entrepreneur with decades of experience in robotics, AI, engineering education and advanced computing.</p><p>NVIDIA Deep Learning Institute Gold University Ambassador and elected member of the IEEE Robotics and Automation Society Administrative Committee.</p><p class="fine">Dexterous Lab AI is a founder-led independent venture concept. Institutional and professional affiliations are biographical; they do not imply institutional endorsement, sponsorship or partnership.</p></div>
+</div></section>
+<section class="section" id="contact"><div class="container"><div class="callout">
+  <p class="overline">Collaboration / Suppliers / Industrial pilots</p><h2>Let's turn robotic potential<br>into physical capability.</h2>
+  <p>We welcome conversations with robotic hand makers, actuator and sensor suppliers, hardware teams, manufacturers, researchers and companies exploring manipulation automation.</p>
+  <div class="actions"><a class="button" href="mailto:contact@albertomunoz.ai?subject=Dexterous%20Lab%20AI%20collaboration">Start a conversation ↗</a><a class="button secondary" href="https://github.com/LuisAlbertoMunozUbando/DexterousLabAI" target="_blank" rel="noopener noreferrer" style="color:#fff;border-color:#66756d">View repository ↗</a></div>
+</div></div></section>
+</main>
+<div class="container"><footer><span>© <span id="year">2026</span> Dexterous Lab AI. Independent venture.</span><span>Understand · Evaluate · Design · Simulate · Control · Manufacture</span></footer></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const toggle=document.querySelector('.menu-btn'),nav=document.querySelector('#mainnav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+</script>
+</body></html>
