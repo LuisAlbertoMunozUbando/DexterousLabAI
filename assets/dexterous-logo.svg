@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="title desc">
+<title id="title">Dexterous Lab AI logo</title>
+<desc id="desc">Black stylized Chinese hand radical beside two articulated robotic gripper fingers surrounding a NVIDIA-green eye for visual manipulation.</desc>
+<rect width="600" height="480" fill="#ffffff"/>
+<g fill="#050505">
+<!-- stylized hand radical 扌 -->
+<path d="M136 33Q136 24 146 27L194 32Q201 34 197 42L188 53L188 143L236 133Q246 132 246 142L246 168Q246 177 237 180L188 189L188 267L226 244Q236 239 237 247L237 276Q237 283 230 288L188 317L188 401Q184 432 168 448Q149 468 114 464L92 463Q82 459 87 451L107 430Q135 440 136 405L136 346L60 395Q51 400 51 388L51 348Q51 341 61 335L136 290L136 201L57 217Q48 219 48 210L48 178Q48 171 57 169L136 153Z"/>
+<!-- upper actuator with precision joint -->
+<path d="M251 136L337 85Q344 80 351 84L367 94Q385 106 400 98L415 92Q420 89 427 93L516 143Q523 147 523 157L523 184Q523 194 515 197Q510 199 504 195L407 142Q388 132 370 141L269 194Q255 203 255 189L255 152Q255 142 251 136Z"/>
+<!-- lower articulated jaw -->
+<path d="M245 332Q244 323 253 327L363 376Q380 383 396 373L502 320Q513 314 519 321Q523 325 523 332L523 359Q523 367 514 371L414 424Q397 437 380 438Q367 438 352 430L254 386Q246 382 246 373Z"/>
+</g>
+<!-- joint circles -->
+<circle cx="391" cy="112" r="28" fill="#050505"/><circle cx="391" cy="112" r="17" fill="#ffffff"/>
+<circle cx="390" cy="404" r="28" fill="#050505"/><circle cx="390" cy="404" r="17" fill="#ffffff"/>
+<!-- vision eye and tracking corners -->
+<g fill="none" stroke="#76B900" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M313 212V198H334M466 198H488V219M488 312V333H466M334 333H313V312"/>
+<path d="M336 266Q390 210 444 266Q390 322 336 266Z"/>
+</g>
+<circle cx="390" cy="266" r="14" fill="#76B900"/>
+</svg>
